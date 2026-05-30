@@ -1,0 +1,30 @@
+// RVOL (%) — Webull Simple (Rounded)
+// Plots Relative Volume as a percentage of 50-day average
+
+// === Inputs ===
+vol_len   = define(50, name="Average Volume Length (days)")
+threshold = define(50, name="Highlight Above (%)")
+
+// === Data ===
+vol = volume
+
+// === RVOL Calculation (as percent, rounded) ===
+avg_vol  = ind.sma(vol, vol_len)
+rvol_pct = math.round((vol / avg_vol) * 100)
+
+// === Color Logic ===
+bar_color = rvol_pct > threshold ? color.lime : color.sys_down
+
+// Input
+vol_len20 = define(50, name="Relative Volume Lookback (20D)")
+
+// --- Volume per bar ---
+vol1 = volume*close
+
+// --- Color logic ---
+price_color =
+    vol1 >= 500000000 ? color.gray :
+    color.sys_down
+
+plt(rvol_pct, name="%", color=bar_color, type=plt.type_line, line_width=1)
+plt(vol1, color=price_color, name="Vol", type=plt.type_columns, line_width=4)

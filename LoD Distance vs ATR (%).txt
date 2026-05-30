@@ -1,0 +1,17 @@
+// LoD Distance vs ATR (%)
+
+// === Inputs ===
+adrp_len = define(50, name="ADR Period")
+atr_len  = define(14, name="ATR Period")
+
+// === Calculations ===
+arp  = 100 * (ind.sma(high / low, adrp_len) - 1)
+atr  = ind.atr(atr_len)
+atrp = 100 * (atr / close)
+lod_dist = math.round(100 * (close - low) / atr)
+
+// === Color logic ===
+col = lod_dist > 60 ? color.sys_down : color.lime
+
+// === Plot ===
+plt(lod_dist, name="%", color=col, type=plt.type_cross, line_width=2)

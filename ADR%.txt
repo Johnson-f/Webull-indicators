@@ -1,0 +1,14 @@
+
+adrp_len  = define(20, name="ADR% Length")   // new input
+
+// === ADR% Calculation (your formula) ===
+range_ratio = high / low
+sma_range   = ind.sma(range_ratio, adrp_len)
+adrp        = 100 * (sma_range - 1)
+
+// === ADR% Visual Cue ===
+adr_color = color.lime
+if adrp < 4        // <4% ADR% → untradable
+    adr_color := color.fuchsia
+
+plt(adrp, color=adr_color, name="%", type=plt.type_circles, line_width=1)
